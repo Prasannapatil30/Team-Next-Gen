@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXT GEN | Nirmaan X Robotics, 3D Printing & AI Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #03050c;
+      --bg-panel: rgba(11, 17, 34, 0.74);
+      --cyan: #00f0ff;
+      --violet: #7b2cbf;
+      --purple-glow: #9d4edd;
+      --emerald: #00ffa3;
+      --amber: #ffb703;
+      --text-main: #eef4ff;
+      --text-muted: #8b9bb8;
+      --border-glass: rgba(0, 240, 255, 0.18);
+      --grad-cyber: linear-gradient(135deg, #00f0ff 0%, #5e60ce 50%, #9d4edd 100%);
+      --grad-3d: linear-gradient(135deg, #ff7b00 0%, #ffb703 100%);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-main);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-cyber {
+      font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    #neural-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.17;
+      z-index: -1;
+      pointer-events: none;
+    }
+    .orb-1 { width: 520px; height: 520px; top: -150px; left: -120px; background: var(--cyan); }
+    .orb-2 { width: 580px; height: 580px; bottom: -180px; right: -150px; background: var(--purple-glow); }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(3, 5, 12, 0.82);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-glass);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--grad-cyber);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.7rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+      transition: color 0.3s, text-shadow 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+    }
+
+    .cart-btn {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+      padding: 0.55rem 1.05rem;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+    }
+
+    .cart-badge {
+      background: var(--cyan);
+      color: #020617;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      font-size: 0.94rem;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-cyber {
+      background: var(--grad-cyber);
+      color: #fff;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.28);
+    }
+
+    .btn-3d {
+      background: var(--grad-3d);
+      color: #1c1000;
+      box-shadow: 0 0 24px rgba(255, 183, 3, 0.28);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #00ffa3 0%, #00c853 100%);
+      color: #022c22;
+      box-shadow: 0 0 24px rgba(0, 255, 163, 0.25);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      color: var(--text-main);
+    }
+
+    .btn-glass:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1240px;
+      margin: auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.2rem;
+    }
+
+    .hud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 1.05rem;
+      border-radius: 99px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      color: var(--cyan);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hud-tag.amber {
+      background: rgba(255, 183, 3, 0.1);
+      border-color: rgba(255, 183, 3, 0.35);
+      color: var(--amber);
+    }
+
+    .hud-tag.purple {
+      background: rgba(157, 78, 221, 0.12);
+      border-color: rgba(157, 78, 221, 0.4);
+      color: #e0aaff;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    .section-header h2 { font-size: 2.45rem; margin-bottom: 0.75rem; }
+    .section-header p { color: var(--text-muted); max-width: 680px; margin: auto; font-size: 1.02rem; }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: auto;
+      padding: 4.2rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .hero h1 { font-size: 3.25rem; line-height: 1.13; margin-bottom: 1.25rem; }
+    .hero h1 span {
+      background: var(--grad-cyber);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p { color: var(--text-muted); font-size: 1.08rem; margin-bottom: 1.8rem; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-telemetry {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      border-top: 1px solid var(--border-glass);
+      padding-top: 1.4rem;
+    }
+
+    .telemetry-item h3 { font-size: 1.35rem; color: var(--cyan); }
+    .telemetry-item p { font-size: 0.8rem; margin: 0; }
+
+    /* Holographic Hero Stage */
+    .holo-stage {
+      position: relative;
+      background: radial-gradient(circle at 50% 45%, rgba(0, 240, 255, 0.14), rgba(11, 17, 34, 0.85) 70%);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 240, 255, 0.06);
+    }
+
+    .holo-stage::before, .holo-stage::after {
+      content: "";
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--cyan);
+      pointer-events: none;
+    }
+    .holo-stage::before { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+    .holo-stage::after { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+
+    .scan-line {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0.55;
+      animation: scan 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan { 0% { top: 0%; } 100% { top: 100%; } }
+
+    .float-slow { animation: floatBot 4.5s ease-in-out infinite; }
+    @keyframes floatBot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    .spin-slow { transform-origin: center; animation: spinSlow 18s linear infinite; }
+    .spin-reverse { transform-origin: center; animation: spinSlow 12s linear infinite reverse; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hud-chip-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    .hud-chip {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      padding: 0.35rem 0.72rem;
+      border-radius: 6px;
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      color: var(--cyan);
+    }
+
+    /* Product Cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .cyber-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cyber-card:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 20px 50px rgba(0, 240, 255, 0.14);
+    }
+
+    .model-badge {
+      position: absolute;
+      top: 1.3rem;
+      right: 1.3rem;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 99px;
+      background: rgba(0, 240, 255, 0.12);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .visual-frame {
+      height: 240px;
+      background: radial-gradient(circle at center, rgba(0, 240, 255, 0.12) 0%, rgba(3, 5, 12, 0.9) 75%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .voice-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(3, 5, 12, 0.88);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .voice-btn:hover { background: var(--cyan); color: #020617; }
+
+    .cyber-card h3 { font-size: 1.4rem; margin-bottom: 0.45rem; }
+
+    .price-tag {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .price-tag span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .product-desc { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.25rem; }
+
+    .spec-list { list-style: none; margin-bottom: 1.7rem; flex-grow: 1; }
+    .spec-list li {
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.91rem;
+      color: #dbeafe;
+    }
+    .spec-list li::before { content: "◈"; color: var(--emerald); font-weight: 700; }
+
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+
+    /* 3D Printing Studio Panel */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2rem;
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 183, 3, 0.3);
+      border-radius: 26px;
+      padding: 2.5rem;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(255, 183, 3, 0.5);
+      background: rgba(255, 183, 3, 0.04);
+      border-radius: 18px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin-bottom: 1.25rem;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      background: rgba(255, 183, 3, 0.1);
+      border-color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    .file-preview-box {
+      display: none;
+      background: rgba(0, 255, 163, 0.08);
+      border: 1px solid rgba(0, 255, 163, 0.35);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .file-preview-box.active { display: flex; }
+
+    .capability-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .cap-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+    }
+
+    /* AI Website & Application Server Creation Section */
+    .ai-systems-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .system-card {
+      background: linear-gradient(155deg, rgba(11, 17, 34, 0.9), rgba(40, 20, 75, 0.55));
+      border: 1px solid rgba(157, 78, 221, 0.35);
+      border-radius: 22px;
+      padding: 2rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .system-card h3 {
+      font-size: 1.3rem;
+      color: #e0aaff;
+      margin-bottom: 0.65rem;
+    }
+
+    .system-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .ai-intake-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(157, 78, 221, 0.4);
+      border-radius: 24px;
+      padding: 2.5rem;
+      backdrop-filter: blur(16px);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .check-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(3, 5, 12, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .check-chip input { width: auto; accent-color: var(--cyan); }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.84rem; color: var(--text-muted); font-weight: 600; }
+
+    input, select, textarea {
+      background: rgba(3, 5, 12, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: var(--text-main);
+      padding: 0.82rem 1rem;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: 'Space Grotesk', sans-serif;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.18);
+    }
+
+    /* Comparison Table */
+    .table-glass {
+      overflow-x: auto;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 1.1rem 1.4rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+    th { font-family: 'Orbitron', sans-serif; font-size: 0.82rem; color: var(--cyan); background: rgba(0, 240, 255, 0.04); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Founder Card */
+    .founder-panel {
+      background: linear-gradient(145deg, rgba(11, 17, 34, 0.88), rgba(20, 28, 56, 0.72));
+      border: 1px solid var(--border-glass);
+      border-radius: 26px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 2.5rem;
+      align-items: center;
+      backdrop-filter: blur(16px);
+    }
+
+    .founder-badge-box {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 20px;
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+    }
+
+    .founder-monogram {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      background: var(--grad-cyber);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.35);
+    }
+
+    .contact-pills { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+    .contact-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-glass);
+      padding: 0.7rem 1.1rem;
+      border-radius: 10px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .contact-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    /* Robot Order Box */
+    .order-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 2.5rem;
+      max-width: 860px;
+      margin: auto;
+      backdrop-filter: blur(16px);
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 860px; margin: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .faq-item {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-glass);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+    }
+    .faq-q { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .faq-a { margin-top: 0.8rem; color: var(--text-muted); font-size: 0.92rem; display: none; }
+    .faq-item.active .faq-a { display: block; }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 250;
+      display: none;
+      justify-content: flex-end;
+    }
+    .cart-overlay.open { display: flex; }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: #080d1c;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-glass);
+    }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-glass);
+      margin-bottom: 1.5rem;
+    }
+    .close-cart { background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
+    .cart-items { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; }
+    .cart-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 0.6rem; }
+    .qty-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border-glass); background: #03050c; color: #fff; cursor: pointer; }
+    .cart-footer { border-top: 1px solid var(--border-glass); padding-top: 1.25rem; margin-top: 1rem; }
+    .cart-total { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; }
+
+    footer {
+      border-top: 1px solid var(--border-glass);
+      background: #02040a;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #00ffa3, #00c853);
+      color: #022c22;
+      padding: 0.85rem 1.3rem;
+      border-radius: 99px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 28px rgba(0, 255, 163, 0.35);
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cyan);
+      color: #020617;
+      padding: 0.78rem 1.5rem;
+      border-radius: 99px;
+      font-weight: 700;
+      display: none;
+      z-index: 300;
+      box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+      text-align: center;
+      max-width: 90%;
+    }
+
+    @media (max-width: 960px) {
+      .hero, .founder-panel, .studio-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.3rem; }
+      .hero-telemetry { grid-template-columns: repeat(2, 1fr); }
+      nav ul { display: none; }
+      .form-grid, .card-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="neural-canvas"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+          <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" stroke="#00f0ff" stroke-width="2" fill="rgba(0,240,255,0.1)"/>
+          <circle cx="16" cy="16" r="5" fill="#00f0ff"/>
+        </svg>
+        NEXT GEN
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="#products">Nirmaan X</a></li>
+          <li><a href="#printing-3d">3D Printing</a></li>
+          <li><a href="#ai-systems">AI Web &amp; Servers</a></li>
+          <li><a href="#founder">Founder</a></li>
+          <li><a href="#order">Robot Order</a></li>
+        </ul>
+      </nav>
+
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div>
+      <div class="hud-tag">
+        <span class="pulse-dot"></span> NEXT GEN // ROBOTICS • 3D LAB • AI CLOUD
+      </div>
+      <h1>Future Tech Ecosystem: <span>Nirmaan X &amp; AI Systems</span></h1>
+      <p>
+        From autonomous <strong>Nirmaan X Humanoid Robots</strong> (starting ₹50,000) to precision <strong>3D Printing</strong> and custom <strong>AI Website &amp; Application Server Creation</strong>—Next Gen builds tomorrow's infrastructure today.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#products" class="btn btn-cyber">Explore Humanoids</a>
+        <a href="#printing-3d" class="btn btn-3d">Upload 3D Print File</a>
+        <a href="#ai-systems" class="btn btn-glass">Build AI Website / Server</a>
+      </div>
+
+      <div class="hero-telemetry">
+        <div class="telemetry-item">
+          <h3>₹50K</h3>
+          <p>Teacher Robot</p>
+        </div>
+        <div class="telemetry-item">
+          <h3>₹60K</h3>
+          <p>Reception Robot</p>
+        </div>
+        <div class="telemetry-item">
+          <h3>3D Lab</h3>
+          <p>Upload &amp; Print</p>
+        </div>
+        <div class="telemetry-item">
+          <h3>AI Cloud</h3>
+          <p>Web &amp; App Servers</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Holographic Hero Visual -->
+    <div class="holo-stage">
+      <div class="scan-line"></div>
+      <svg class="float-slow" width="290" height="310" viewBox="0 0 300 320" fill="none">
+        <defs>
+          <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="armorGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#090f24"/>
+          </linearGradient>
+        </defs>
+        <circle class="spin-slow" cx="150" cy="155" r="128" stroke="#00f0ff" stroke-width="1" stroke-dasharray="10 8" opacity="0.4"/>
+        <circle class="spin-reverse" cx="150" cy="155" r="108" stroke="#9d4edd" stroke-width="1.5" stroke-dasharray="24 12" opacity="0.45"/>
+        <circle cx="150" cy="155" r="85" fill="url(#coreGlow)" opacity="0.16"/>
+        <path d="M105 58 C105 32, 195 32, 195 58 L202 102 C202 122, 178 132, 150 132 C122 132, 98 122, 98 102 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="2.5"/>
+        <rect x="88" y="70" width="10" height="32" rx="4" fill="#00f0ff" opacity="0.8"/>
+        <rect x="202" y="70" width="10" height="32" rx="4" fill="#00f0ff" opacity="0.8"/>
+        <path d="M110 74 C110 64, 190 64, 190 74 L186 102 C186 108, 114 108, 114 102 Z" fill="#020617" stroke="#00f0ff" stroke-width="1.5"/>
+        <rect x="124" y="82" width="18" height="6" rx="3" fill="#00f0ff"/>
+        <rect x="158" y="82" width="18" height="6" rx="3" fill="#00f0ff"/>
+        <rect x="134" y="132" width="32" height="16" rx="4" fill="#0f172a" stroke="#5e60ce" stroke-width="1.5"/>
+        <path d="M74 162 C74 148, 108 146, 150 146 C192 146, 226 148, 226 162 L214 252 C212 264, 195 270, 150 270 C105 270, 88 264, 86 252 Z" fill="url(#armorGrad)" stroke="#00f0ff" stroke-width="2.2"/>
+        <polygon points="150,170 176,185 176,215 150,230 124,215 124,185" fill="#020617" stroke="#00f0ff" stroke-width="2"/>
+        <circle cx="150" cy="200" r="14" fill="#00f0ff" opacity="0.25"/>
+        <circle cx="150" cy="200" r="7" fill="#00ffa3"/>
+        <path d="M74 165 L52 215 L62 262" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M226 165 L248 215 L238 262" stroke="#9d4edd" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="150" cy="292" rx="75" ry="10" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+      </svg>
+      <div class="hud-chip-row">
+        <span class="hud-chip">NIRMAAN X</span>
+        <span class="hud-chip">3D PRINTING LAB</span>
+        <span class="hud-chip">AI SERVERS</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Nirmaan X Humanoid Products -->
+  <section id="products" class="container">
+    <div class="section-header">
+      <div class="hud-tag">HUMANOID ROBOTICS</div>
+      <h2>Nirmaan X Series</h2>
+      <p>Deploy intelligent AI humanoids for education and enterprise hospitality.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Teacher -->
+      <div class="cyber-card tilt-card">
+        <span class="model-badge">EDUCATION AI</span>
+        <div class="visual-frame">
+          <div class="scan-line" style="animation-duration: 5s;"></div>
+          <svg width="200" height="200" viewBox="0 0 220 220" fill="none">
+            <circle cx="110" cy="110" r="82" stroke="#00f0ff" stroke-width="1" stroke-dasharray="6 6" opacity="0.35"/>
+            <g transform="translate(152, 34)">
+              <ellipse cx="18" cy="18" rx="18" ry="7" stroke="#00ffa3" stroke-width="1.5" transform="rotate(30 18 18)"/>
+              <ellipse cx="18" cy="18" rx="18" ry="7" stroke="#00ffa3" stroke-width="1.5" transform="rotate(-30 18 18)"/>
+              <circle cx="18" cy="18" r="3" fill="#00ffa3"/>
+            </g>
+            <rect x="75" y="28" width="70" height="52" rx="18" fill="#0b132b" stroke="#00f0ff" stroke-width="2.2"/>
+            <rect x="85" y="42" width="50" height="24" rx="8" fill="#020617"/>
+            <circle cx="99" cy="54" r="4.5" fill="#00f0ff"/>
+            <circle cx="121" cy="54" r="4.5" fill="#00f0ff"/>
+            <path d="M62 94 C62 84, 158 84, 158 94 L150 172 C148 182, 72 182, 70 172 Z" fill="#0b132b" stroke="#00f0ff" stroke-width="2.2"/>
+            <rect x="82" y="106" width="56" height="40" rx="8" fill="#020617" stroke="#00ffa3" stroke-width="1.5"/>
+            <path d="M93 126h10l5-8 6 16 5-8h10" stroke="#00ffa3" stroke-width="2" stroke-linecap="round"/>
+            <path d="M60 100 L42 142 L54 162" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M160 100 L182 126 L172 90" stroke="#00f0ff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <button class="voice-btn" onclick="speakGreeting('teacher')">▶ Hear AI Voice</button>
+        </div>
+
+        <h3>Nirmaan X Humanoid Teacher</h3>
+        <div class="price-tag">₹50,000 <span>/ complete unit</span></div>
+        <p class="product-desc">Interactive AI classroom educator for schools, coaching centers, and STEM labs.</p>
+
+        <ul class="spec-list">
+          <li>Interactive K-12, Coding &amp; STEM Curriculum Engine</li>
+          <li>Multilingual Speech AI (English, Hindi, Marathi &amp; Regional)</li>
+          <li>Live Student Q&amp;A, Doubt-Solving &amp; Quiz Gamification</li>
+          <li>Facial Attendance &amp; Smartboard Wireless Sync</li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-glass" onclick="addToCart('Nirmaan X Humanoid Teacher', 50000)">+ Add to Cart</button>
+          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Humanoid Teacher', 50000)">WhatsApp Order</button>
+        </div>
+      </div>
+
+      <!-- Reception -->
+      <div class="cyber-card tilt-card">
+        <span class="model-badge" style="border-color: #c77dff; color: #e0aaff; background: rgba(157,78,221,0.16);">CONCIERGE AI</span>
+        <div class="visual-frame" style="background: radial-gradient(circle at center, rgba(157, 78, 221, 0.16) 0%, rgba(3, 5, 12, 0.92) 75%);">
+          <div class="scan-line" style="animation-duration: 4.2s; background: linear-gradient(90deg, transparent, #c77dff, transparent);"></div>
+          <svg width="200" height="200" viewBox="0 0 220 220" fill="none">
+            <circle cx="110" cy="110" r="82" stroke="#c77dff" stroke-width="1" stroke-dasharray="14 6" opacity="0.4"/>
+            <rect x="148" y="34" width="52" height="24" rx="6" fill="rgba(0,240,255,0.1)" stroke="#00f0ff" stroke-width="1.2"/>
+            <line x1="156" y1="43" x2="192" y2="43" stroke="#00f0ff" stroke-width="2"/>
+            <line x1="156" y1="50" x2="180" y2="50" stroke="#00ffa3" stroke-width="2"/>
+            <path d="M74 44 C74 24, 146 24, 146 44 L148 72 C148 82, 72 82, 72 72 Z" fill="#0b132b" stroke="#c77dff" stroke-width="2.2"/>
+            <rect x="82" y="42" width="56" height="24" rx="10" fill="#020617"/>
+            <path d="M94 54 Q100 48 106 54" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M114 54 Q120 48 126 54" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M62 92 C62 82, 158 82, 158 92 L148 176 C146 186, 74 186, 72 176 Z" fill="#0b132b" stroke="#c77dff" stroke-width="2.2"/>
+            <rect x="80" y="104" width="60" height="44" rx="8" fill="#020617" stroke="#00f0ff" stroke-width="1.8"/>
+            <circle cx="110" cy="126" r="10" stroke="#00ffa3" stroke-width="2"/>
+            <circle cx="110" cy="126" r="4" fill="#00ffa3"/>
+            <path d="M60 98 L40 144 L54 164" stroke="#c77dff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M160 98 L180 144 L166 164" stroke="#c77dff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <button class="voice-btn" onclick="speakGreeting('reception')">▶ Hear AI Voice</button>
+        </div>
+
+        <h3>Nirmaan X Reception Series</h3>
+        <div class="price-tag">₹60,000 <span>/ complete unit</span></div>
+        <p class="product-desc">24/7 autonomous front-desk concierge for hospitals, corporate offices, hotels, and clinics.</p>
+
+        <ul class="spec-list">
+          <li>Instant Visitor Greeting, OTP Check-In &amp; Digital Badge</li>
+          <li>Real-Time WhatsApp Host Alert on Guest Arrival</li>
+          <li>Interactive HD Touchscreen + Conversational Voice AI</li>
+          <li>Wayfinding, Department Routing &amp; Appointment Sync</li>
+        </ul>
+
+        <div class="card-actions">
+          <button class="btn btn-glass" onclick="addToCart('Nirmaan X Reception Series', 60000)">+ Add to Cart</button>
+          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Reception Series', 60000)">WhatsApp Order</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. NEW: 3D Printing Studio (Upload Your File -> Sent to 9689597979) -->
+  <section id="printing-3d" class="container">
+    <div class="section-header">
+      <div class="hud-tag amber">NEXT GEN 3D FAB LAB</div>
+      <h2>3D Printing Service — Upload Your File</h2>
+      <p>Have a custom CAD model, prototype, robotics part, or architectural model? Upload your 3D file below and send your print job directly to <strong>+91 9689597979</strong>.</p>
+    </div>
+
+    <div class="studio-grid">
+      <!-- Left Info & Dropzone -->
+      <div>
+        <h3 style="font-size: 1.35rem; color: var(--amber); margin-bottom: 0.65rem;">Precision Rapid Prototyping</h3>
+        <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.25rem;">
+          Upload your <strong>.STL, .OBJ, .3MF, .STEP, .GCODE</strong>, or compressed project file. Choose your filament/resin, infill strength, and resolution to get an instant quote and print confirmation on WhatsApp.
+        </p>
+
+        <!-- File Dropzone -->
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('file3dInput').click()">
+          <input type="file" id="file3dInput" accept=".stl,.obj,.3mf,.step,.stp,.iges,.igs,.gcode,.zip,.rar,.pdf" hidden onchange="handle3DFile(this.files[0])" />
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="1.8" style="margin-bottom: 0.6rem;">
+            <path d="M12 16V4m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/>
+          </svg>
+          <div style="font-weight: 700; font-size: 1rem; color: #fff;">Click or Drag &amp; Drop 3D File Here</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem;">Supports STL, OBJ, 3MF, STEP, GCODE, ZIP</div>
+        </div>
+
+        <div class="file-preview-box" id="filePreviewBox">
+          <div>
+            <div style="font-weight: 700; color: var(--emerald); font-size: 0.92rem;" id="fileNameOut">model.stl</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);" id="fileSizeOut">0 KB</div>
+          </div>
+          <button type="button" class="btn btn-glass" style="padding: 0.4rem 0.75rem; font-size: 0.78rem;" onclick="clear3DFile()">Remove</button>
+        </div>
+
+        <div class="capability-pills">
+          <span class="cap-pill">PLA+ / Tough PLA</span>
+          <span class="cap-pill">ABS / ASA</span>
+          <span class="cap-pill">PETG Functional</span>
+          <span class="cap-pill">Carbon Fiber Nylon</span>
+          <span class="cap-pill">SLA High-Detail Resin</span>
+          <span class="cap-pill">Flexible TPU</span>
+        </div>
+      </div>
+
+      <!-- Right Print Config Form -->
+      <form id="print3DForm" onsubmit="submit3DPrintOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="printName">Your Name *</label>
+            <input type="text" id="printName" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label for="printPhone">WhatsApp / Phone *</label>
+            <input type="tel" id="printPhone" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="printMaterial">Material</label>
+            <select id="printMaterial">
+              <option value="PLA+ (Standard & Prototypes)">PLA+ (Standard &amp; Prototypes)</option>
+              <option value="PETG (Strong & Durable)">PETG (Strong &amp; Durable)</option>
+              <option value="ABS (Heat Resistant)">ABS (Heat Resistant)</option>
+              <option value="TPU (Flexible)">TPU (Flexible)</option>
+              <option value="SLA Resin (Ultra Smooth)">SLA Resin (Ultra Smooth)</option>
+              <option value="Carbon Fiber Nylon">Carbon Fiber Nylon</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="printQuality">Layer Resolution</label>
+            <select id="printQuality">
+              <option value="0.20mm (Standard)">0.20mm (Standard)</option>
+              <option value="0.12mm (Ultra Fine)">0.12mm (Ultra Fine)</option>
+              <option value="0.28mm (Fast Draft)">0.28mm (Fast Draft)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="printInfill">Infill Strength</label>
+            <select id="printInfill">
+              <option value="20% (Standard)">20% (Standard)</option>
+              <option value="40% (Medium Strength)">40% (Medium Strength)</option>
+              <option value="70% (Heavy Duty)">70% (Heavy Duty)</option>
+              <option value="100% (Solid)">100% (Solid)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="printColor">Color &amp; Quantity</label>
+            <input type="text" id="printColor" placeholder="e.g. Matte Black, 2 pcs" value="Matte Black, 1 pc" />
+          </div>
+          <div class="form-group full">
+            <label for="printCity">Delivery City / Address *</label>
+            <input type="text" id="printCity" placeholder="City, State &amp; PIN" required />
+          </div>
+          <div class="form-group full">
+            <label for="printNotes">Dimensions / Special Instructions</label>
+            <textarea id="printNotes" rows="2" placeholder="Scale %, tolerances, or deadline..."></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+          <button type="submit" class="btn btn-3d" style="flex: 1;">
+            📦 Send Print Job to WhatsApp
+          </button>
+          <button type="button" class="btn btn-glass" id="shareFileBtn" onclick="nativeShare3DFile()" style="flex: 1;">
+            📎 Direct Share File (Mobile)
+          </button>
+        </div>
+        <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.65rem;">
+          *Note: When WhatsApp opens with your print specs &amp; filename, attach your selected 3D file in the chat (or use "Direct Share File" on mobile to send the file directly).
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. NEW: AI Website & Application Server Creation (Separate Workflow) -->
+  <section id="ai-systems" class="container">
+    <div class="section-header">
+      <div class="hud-tag purple">NEXT GEN CLOUD &amp; AI STUDIO</div>
+      <h2>AI Website &amp; Application Server Creation</h2>
+      <p>Separate enterprise software division for building intelligent AI websites, full-stack applications, and scalable backend servers.</p>
+    </div>
+
+    <div class="ai-systems-cards">
+      <div class="system-card">
+        <h3>🌐 AI Website Creation System</h3>
+        <p>Launch futuristic, conversion-engineered websites embedded with smart AI chatbots, automated lead capture to WhatsApp, dynamic SEO, and blazing-fast edge hosting.</p>
+        <ul class="spec-list" style="margin-bottom: 0;">
+          <li>Custom Cyberpunk / Modern Brand UI &amp; Animations</li>
+          <li>24/7 Trained AI Support &amp; Sales Chatbot</li>
+          <li>WhatsApp, Payment Gateway &amp; Analytics Integration</li>
+        </ul>
+      </div>
+
+      <div class="system-card">
+        <h3>🖥️ Application &amp; Server Creation System</h3>
+        <p>Dedicated backend engineering for mobile apps, SaaS platforms, IoT/robotics control panels, REST/GraphQL APIs, and auto-scaling cloud servers.</p>
+        <ul class="spec-list" style="margin-bottom: 0;">
+          <li>Node.js / Python FastAPI / Cloud VPS &amp; Docker Servers</li>
+          <li>Real-Time Databases, Auth &amp; Role-Based Admin Panels</li>
+          <li>AI LLM API Orchestration &amp; High-Uptime Security</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Separate Project Request Form for AI Websites & App Servers -->
+    <div class="ai-intake-panel">
+      <h3 style="font-size: 1.3rem; color: var(--cyan); margin-bottom: 0.4rem;">Start an AI Website or App Server Project</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
+        This sends a dedicated software architecture brief (separate from hardware/3D printing orders) directly to Founder <strong>Prasanna Nilesh Patil</strong>.
+      </p>
+
+      <form id="aiServerForm" onsubmit="submitAIServerBrief(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="aiClientName">Your Name *</label>
+            <input type="text" id="aiClientName" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label for="aiOrgName">Business / Startup Name *</label>
+            <input type="text" id="aiOrgName" placeholder="Company or project name" required />
+          </div>
+          <div class="form-group">
+            <label for="aiPhone">WhatsApp / Contact Number *</label>
+            <input type="tel" id="aiPhone" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="aiCategory">System Type *</label>
+            <select id="aiCategory">
+              <option value="AI Website Creation System">AI Website Creation System</option>
+              <option value="Application & Cloud Server Creation">Application &amp; Cloud Server Creation</option>
+              <option value="Complete Bundle (AI Website + App Server)">Complete Bundle (AI Website + App Server)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="aiTimeline">Target Launch Timeline</label>
+            <select id="aiTimeline">
+              <option value="Urgent (1 - 2 Weeks)">Urgent (1 - 2 Weeks)</option>
+              <option value="Standard (3 - 4 Weeks)">Standard (3 - 4 Weeks)</option>
+              <option value="Enterprise / Long-Term">Enterprise / Long-Term</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="aiBudget">Estimated Budget Tier</label>
+            <select id="aiBudget">
+              <option value="Starter AI Website">Starter AI Website</option>
+              <option value="Business Pro + Automation">Business Pro + Automation</option>
+              <option value="Custom App Server & Cloud">Custom App Server &amp; Cloud</option>
+              <option value="Need Custom Quote">Need Custom Quote</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label>Select Modules Required</label>
+            <div class="checkbox-grid">
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="AI Chatbot / LLM" checked /> AI Chatbot / LLM</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Custom App Backend Server" /> App Backend Server</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Database & Admin Panel" /> Database &amp; Admin Panel</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Payment Gateway & Auth" /> Payment Gateway &amp; Auth</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="WhatsApp Automation" /> WhatsApp Automation</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Cloud Hosting & Domain" /> Cloud Hosting &amp; SSL</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="aiBrief">Project Goals &amp; Server Requirements *</label>
+            <textarea id="aiBrief" rows="3" placeholder="Describe what your website, mobile app, or server needs to do..." required></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <button type="submit" class="btn btn-cyber" style="flex: 1;">
+            ⚡ Send AI / Server Brief on WhatsApp
+          </button>
+          <button type="button" class="btn btn-glass" onclick="emailAIServerBrief()" style="flex: 1;">
+            ✉️ Send Brief via Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Specs Comparison -->
+  <section id="compare" class="container" style="padding-top: 2rem;">
+    <div class="section-header">
+      <div class="hud-tag">TECHNICAL MATRIX</div>
+      <h2>Compare Nirmaan X Models</h2>
+    </div>
+    <div class="table-glass">
+      <table>
+        <thead>
+          <tr>
+            <th>Specification</th>
+            <th>Nirmaan X Humanoid Teacher</th>
+            <th>Nirmaan X Reception Series</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Unit Price</strong></td>
+            <td style="color: var(--cyan); font-weight: 700;">₹50,000</td>
+            <td style="color: var(--cyan); font-weight: 700;">₹60,000</td>
+          </tr>
+          <tr>
+            <td><strong>Target Environment</strong></td>
+            <td>Schools, Coaching Institutes, Colleges</td>
+            <td>Hospitals, Corporate HQs, Hotels, Clinics</td>
+          </tr>
+          <tr>
+            <td><strong>Primary AI Role</strong></td>
+            <td>STEM Educator, Quiz Master, Doubt Solver</td>
+            <td>24/7 Concierge, Visitor Check-In, Wayfinder</td>
+          </tr>
+          <tr>
+            <td><strong>Voice Languages</strong></td>
+            <td>English, Hindi, Marathi + Regional Languages</td>
+            <td>English, Hindi, Marathi + Regional Languages</td>
+          </tr>
+          <tr>
+            <td><strong>Integration</strong></td>
+            <td>Smartboard Cast, Attendance Portal</td>
+            <td>WhatsApp Host Alerts, Appointment CRM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Founder Section -->
+  <section id="founder" class="container">
+    <div class="founder-panel">
+      <div class="founder-badge-box">
+        <div class="founder-monogram">PN</div>
+        <h3 style="font-size: 1.35rem;">Prasanna Nilesh Patil</h3>
+        <p style="color: var(--cyan); font-weight: 600; margin-top: 0.25rem;">Founder &amp; CEO, Next Gen</p>
+      </div>
+      <div>
+        <div class="hud-tag">LEADERSHIP</div>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Robotics, 3D Manufacturing &amp; AI Cloud</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">
+          Led by Founder &amp; CEO <strong>Prasanna Nilesh Patil</strong>, <strong>Next Gen</strong> unites humanoid robotics, rapid 3D manufacturing, and custom AI software infrastructure under one futuristic roof.
+        </p>
+        <p style="color: var(--text-muted);">
+          Connect directly with our order &amp; engineering desk for robotics deployments, custom 3D prints, or dedicated AI server builds.
+        </p>
+        <div class="contact-pills">
+          <a href="https://wa.me/919689597979" target="_blank" class="contact-pill">
+            💬 WhatsApp: +91 9689597979
+          </a>
+          <a href="mailto:dr.prasannapatil5@gmail.com" class="contact-pill">
+            ✉️ dr.prasannapatil5@gmail.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Nirmaan X Robot Order Form -->
+  <section id="order" class="container">
+    <div class="section-header">
+      <div class="hud-tag">ROBOTICS DISPATCH</div>
+      <h2>Order Your Nirmaan X Robot</h2>
+      <p>Submit your hardware order directly to our official WhatsApp desk (<strong>9689597979</strong>).</p>
+    </div>
+
+    <div class="order-panel">
+      <form id="orderForm" onsubmit="submitCustomOrder(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" placeholder="Your full name" required />
+          </div>
+          <div class="form-group">
+            <label for="custOrg">School / Hospital / Company *</label>
+            <input type="text" id="custOrg" placeholder="Institution name" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">Phone / WhatsApp Number *</label>
+            <input type="tel" id="custPhone" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="custCity">City &amp; State *</label>
+            <input type="text" id="custCity" placeholder="e.g. Pune, Maharashtra" required />
+          </div>
+          <div class="form-group">
+            <label for="custModel">Select Model *</label>
+            <select id="custModel">
+              <option value="Nirmaan X Humanoid Teacher|50000">Nirmaan X Humanoid Teacher — ₹50,000</option>
+              <option value="Nirmaan X Reception Series|60000">Nirmaan X Reception Series — ₹60,000</option>
+              <option value="Teacher + Reception Bundle|110000">Combo Pack (Both Robots) — ₹1,10,000</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="custQty">Quantity</label>
+            <input type="number" id="custQty" value="1" min="1" max="50" required />
+          </div>
+          <div class="form-group full">
+            <label for="custNotes">Customization / Notes</label>
+            <textarea id="custNotes" rows="3" placeholder="Branding, language preferences, or demo request..."></textarea>
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <button type="submit" class="btn btn-whatsapp" style="flex: 1;">
+            🚀 Confirm Robot Order on WhatsApp
+          </button>
+          <button type="button" class="btn btn-glass" onclick="sendOrderByEmail()" style="flex: 1;">
+            ✉️ Send via Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="container" style="padding-top: 2rem;">
+    <div class="section-header">
+      <div class="hud-tag">INTEL BASE</div>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How does the 3D file upload work with WhatsApp? <span>+</span></div>
+        <div class="faq-a">Drop your .STL, .OBJ, .3MF, or .STEP file in the 3D Printing Studio. Clicking "Send Print Job to WhatsApp" sends all your print parameters and filename directly to +91 9689597979 (on mobile, you can also use "Direct Share File" to attach the file straight into WhatsApp).</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How is the AI Website &amp; Server Creation order handled? <span>+</span></div>
+        <div class="faq-a">AI Website and Application Server creation requests use a dedicated project brief form in the AI Cloud section, sending your exact stack, timeline, and module needs separately to Prasanna Nilesh Patil for architecture review and quotation.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">Do Nirmaan X robots include warranty and setup support? <span>+</span></div>
+        <div class="faq-a">Yes, both the Nirmaan X Humanoid Teacher (₹50,000) and Reception Series (₹60,000) include a 1-year hardware warranty, remote onboarding assistance, and OTA AI updates.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p class="font-cyber" style="color: var(--cyan); font-size: 1.15rem; margin-bottom: 0.4rem;">NEXT GEN</p>
+    <p>Founder &amp; CEO: Prasanna Nilesh Patil</p>
+    <p style="margin-top: 0.35rem;">WhatsApp Orders: +91 9689597979 | Email: dr.prasannapatil5@gmail.com</p>
+    <p style="margin-top: 1.25rem; font-size: 0.8rem;">© <span id="year"></span> Next Gen. All rights reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/919689597979?text=Hello%20Next%20Gen%2C%20I%20would%20like%20to%20connect." target="_blank" class="floating-wa">
+    💬 WhatsApp Desk
+  </a>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3 class="font-cyber" style="font-size: 1.1rem;">ROBOT CART</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your cart is empty.</p>
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal" style="color: var(--cyan);">₹0</span>
+        </div>
+        <button class="btn btn-whatsapp" style="width: 100%;" onclick="checkoutCartWhatsApp()">
+          💬 Checkout via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to cart!</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "919689597979";
+    const EMAIL_ADDRESS = "dr.prasannapatil5@gmail.com";
+    let cart = [];
+    let uploaded3DFile = null;
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function formatINR(amt) {
+      return "₹" + amt.toLocaleString("en-IN");
+    }
+
+    function showToast(msg, duration = 2600) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, duration);
+    }
+
+    /* Voice Preview */
+    function speakGreeting(model) {
+      const text = model === "teacher"
+        ? "Hello students! I am Nirmaan X Humanoid Teacher from Next Gen. Let's explore science, coding, and mathematics together."
+        : "Welcome! I am Nirmaan X Reception Series from Next Gen. Please step forward to check in or let me guide you.";
+      showToast(model === "teacher" ? "🔊 Playing Teacher AI Voice..." : "🔊 Playing Concierge AI Voice...");
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 1.0;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    /* Cart Logic */
+    function toggleCart() {
+      document.getElementById("cartOverlay").classList.toggle("open");
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) existing.qty += 1;
+      else cart.push({ name, price, qty: 1 });
+      updateCartUI();
+      showToast(`${name} added to cart!`);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = formatINR(totalPrice);
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your cart is empty.</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight: 600; font-size: 0.95rem;">${item.name}</div>
+            <div style="color: var(--cyan); font-size: 0.85rem;">${formatINR(item.price)} each</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${i}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function directWhatsAppOrder(name, price) {
+      const msg =
+        `*NIRMAAN X ROBOT ORDER - NEXT GEN*%0A%0A` +
+        `• *Model:* ${name}%0A` +
+        `• *Price:* ${formatINR(price)}%0A` +
+        `• *Quantity:* 1%0A%0A` +
+        `Please share payment & delivery details.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function checkoutCartWhatsApp() {
+      if (cart.length === 0) { showToast("Your cart is empty!"); return; }
+      const lines = cart.map(i => `• ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("%0A");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg =
+        `*NIRMAAN X ROBOT CART ORDER - NEXT GEN*%0A%0A` +
+        `${lines}%0A%0A*Total:* ${formatINR(total)}%0A%0APlease confirm dispatch details.`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    /* Dedicated Robot Order Form */
+    function getOrderFormDetails() {
+      const name = document.getElementById("custName").value.trim();
+      const org = document.getElementById("custOrg").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const [model, unitPrice] = document.getElementById("custModel").value.split("|");
+      const qty = parseInt(document.getElementById("custQty").value) || 1;
+      const notes = document.getElementById("custNotes").value.trim() || "None";
+      return { name, org, phone, city, model, qty, total: Number(unitPrice) * qty, notes };
+    }
+
+    function submitCustomOrder(e) {
+      e.preventDefault();
+      const d = getOrderFormDetails();
+      const msg =
+        `*NEW ROBOT ORDER - NEXT GEN*%0A%0A` +
+        `• *Name:* ${d.name}%0A` +
+        `• *Organization:* ${d.org}%0A` +
+        `• *Phone:* ${d.phone}%0A` +
+        `• *City:* ${d.city}%0A` +
+        `• *Model:* ${d.model}%0A` +
+        `• *Quantity:* ${d.qty}%0A` +
+        `• *Total:* ${formatINR(d.total)}%0A` +
+        `• *Notes:* ${d.notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function sendOrderByEmail() {
+      const form = document.getElementById("orderForm");
+      if (!form.reportValidity()) return;
+      const d = getOrderFormDetails();
+      const subject = encodeURIComponent(`Next Gen Robot Order: ${d.model} (${d.org})`);
+      const body = encodeURIComponent(
+        `Hello Next Gen,\n\nName: ${d.name}\nOrganization: ${d.org}\nPhone: ${d.phone}\nCity: ${d.city}\nModel: ${d.model}\nQuantity: ${d.qty}\nTotal: ${formatINR(d.total)}\nNotes: ${d.notes}`
+      );
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+
+    /* 3D Printing File Upload & Submission */
+    const dropzone = document.getElementById("dropzone");
+
+    dropzone.addEventListener("dragover", e => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", e => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) handle3DFile(e.dataTransfer.files[0]);
+    });
+
+    function handle3DFile(file) {
+      if (!file) return;
+      uploaded3DFile = file;
+      const sizeKB = (file.size / 1024).toFixed(1);
+      const sizeDisplay = file.size > 1048576 ? `${(file.size / 1048576).toFixed(2)} MB` : `${sizeKB} KB`;
+      document.getElementById("fileNameOut").textContent = `📄 ${file.name}`;
+      document.getElementById("fileSizeOut").textContent = `Size: ${sizeDisplay} • Ready to send`;
+      document.getElementById("filePreviewBox").classList.add("active");
+      showToast(`Loaded 3D file: ${file.name}`);
+    }
+
+    function clear3DFile() {
+      uploaded3DFile = null;
+      document.getElementById("file3dInput").value = "";
+      document.getElementById("filePreviewBox").classList.remove("active");
+    }
+
+    function get3DPrintText(encoded = true) {
+      const name = document.getElementById("printName").value.trim();
+      const phone = document.getElementById("printPhone").value.trim();
+      const mat = document.getElementById("printMaterial").value;
+      const qual = document.getElementById("printQuality").value;
+      const inf = document.getElementById("printInfill").value;
+      const col = document.getElementById("printColor").value.trim() || "Standard";
+      const city = document.getElementById("printCity").value.trim();
+      const notes = document.getElementById("printNotes").value.trim() || "None";
+      const fileDesc = uploaded3DFile
+        ? `${uploaded3DFile.name} (${(uploaded3DFile.size / 1024).toFixed(1)} KB)`
+        : "Will attach file in chat";
+
+      const raw =
+        `*NEW 3D PRINTING ORDER - NEXT GEN FAB LAB*\n\n` +
+        `• *Customer:* ${name}\n` +
+        `• *Phone:* ${phone}\n` +
+        `• *Uploaded File:* ${fileDesc}\n` +
+        `• *Material:* ${mat}\n` +
+        `• *Resolution:* ${qual}\n` +
+        `• *Infill:* ${inf}\n` +
+        `• *Color & Qty:* ${col}\n` +
+        `• *Delivery:* ${city}\n` +
+        `• *Notes:* ${notes}\n\n` +
+        `_(Attaching my 3D model file in this WhatsApp chat)_`;
+      return encoded ? encodeURIComponent(raw) : raw;
+    }
+
+    function submit3DPrintOrder(e) {
+      e.preventDefault();
+      if (!uploaded3DFile) {
+        showToast("Please upload your 3D file (.STL/.OBJ/.3MF) first!", 3000);
+        return;
+      }
+      showToast(`Opening WhatsApp — please attach "${uploaded3DFile.name}" in chat!`, 4200);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${get3DPrintText(true)}`, "_blank");
+    }
+
+    async function nativeShare3DFile() {
+      const form = document.getElementById("print3DForm");
+      if (!uploaded3DFile) {
+        showToast("Please select a 3D file first!");
+        return;
+      }
+      if (!form.reportValidity()) return;
+
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [uploaded3DFile] })) {
+          await navigator.share({
+            files: [uploaded3DFile],
+            title: "Next Gen 3D Printing Order",
+            text: get3DPrintText(false) + "\nSend to: +91 9689597979"
+          });
+          return;
+        }
+      } catch (err) {
+        if (err.name === "AbortError") return;
+      }
+      showToast("Direct file share not supported on this browser — use WhatsApp button & attach file in chat!", 3500);
+    }
+
+    /* Separate AI Website & Application Server Creation Workflow */
+    function getAIServerData() {
+      const name = document.getElementById("aiClientName").value.trim();
+      const org = document.getElementById("aiOrgName").value.trim();
+      const phone = document.getElementById("aiPhone").value.trim();
+      const cat = document.getElementById("aiCategory").value;
+      const timeline = document.getElementById("aiTimeline").value;
+      const budget = document.getElementById("aiBudget").value;
+      const brief = document.getElementById("aiBrief").value.trim();
+      const mods = Array.from(document.querySelectorAll(".ai-mod:checked")).map(c => c.value).join(", ") || "Custom";
+      return { name, org, phone, cat, timeline, budget, mods, brief };
+    }
+
+    function submitAIServerBrief(e) {
+      e.preventDefault();
+      const d = getAIServerData();
+      const msg =
+        `*NEW AI WEBSITE / APP SERVER PROJECT - NEXT GEN*%0A` +
+        `_(Separate Software & Cloud Division Request)_%0A%0A` +
+        `• *Client:* ${d.name}%0A` +
+        `• *Company / Startup:* ${d.org}%0A` +
+        `• *Phone:* ${d.phone}%0A` +
+        `• *System Type:* ${d.cat}%0A` +
+        `• *Modules:* ${d.mods}%0A` +
+        `• *Timeline:* ${d.timeline}%0A` +
+        `• *Budget Tier:* ${d.budget}%0A` +
+        `• *Requirements:* ${d.brief}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function emailAIServerBrief() {
+      const form = document.getElementById("aiServerForm");
+      if (!form.reportValidity()) return;
+      const d = getAIServerData();
+      const subject = encodeURIComponent(`Next Gen AI/Server Project: ${d.cat} (${d.org})`);
+      const body = encodeURIComponent(
+        `Hello Next Gen AI & Server Team,\n\nClient: ${d.name}\nCompany: ${d.org}\nPhone: ${d.phone}\nSystem Type: ${d.cat}\nModules: ${d.mods}\nTimeline: ${d.timeline}\nBudget Tier: ${d.budget}\n\nProject Brief:\n${d.brief}`
+      );
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+
+    function toggleFaq(el) { el.classList.toggle("active"); }
+
+    /* 3D Subtle Tilt */
+    document.querySelectorAll(".tilt-card").forEach(card => {
+      card.addEventListener("mousemove", e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "perspective(900px) rotateY(0) rotateX(0) translateY(0)";
+      });
+    });
+
+    /* Animated Neural Canvas */
+    const canvas = document.getElementById("neural-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(50, Math.floor(window.innerWidth / 26));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    }
+
+    function animateNeural() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 240, 255, 0.55)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(0, 240, 255, ${0.14 * (1 - dist / 130)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateNeural);
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    animateNeural();
+  </script>
+</body>
+</html>
