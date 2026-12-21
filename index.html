@@ -168,7 +168,16 @@
       font-family: 'Space Grotesk', sans-serif;
     }
 
-    .btn:hover { transform: translateY(-2px); }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+
+    .btn:disabled,
+    .btn-coming-soon {
+      background: rgba(255, 183, 3, 0.08);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      color: var(--amber);
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
 
     .btn-cyber {
       background: var(--grad-cyber);
@@ -294,6 +303,7 @@
 
     .telemetry-item h3 { font-size: 1.35rem; color: var(--cyan); }
     .telemetry-item p { font-size: 0.8rem; margin: 0; }
+    .telemetry-soon { color: var(--amber); font-weight: 700; font-size: 0.72rem; display: block; margin-top: 2px; }
 
     /* Holographic Hero Stage */
     .holo-stage {
@@ -367,7 +377,7 @@
     .cyber-card {
       background: var(--bg-panel);
       backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glass);
+      border: 1px solid rgba(255, 183, 3, 0.32);
       border-radius: 24px;
       padding: 2rem;
       display: flex;
@@ -378,22 +388,25 @@
     }
 
     .cyber-card:hover {
-      border-color: var(--cyan);
-      box-shadow: 0 20px 50px rgba(0, 240, 255, 0.14);
+      border-color: var(--amber);
+      box-shadow: 0 20px 50px rgba(255, 183, 3, 0.14);
     }
 
     .model-badge {
       position: absolute;
       top: 1.3rem;
       right: 1.3rem;
+      z-index: 3;
       font-family: 'Orbitron', sans-serif;
       font-size: 0.68rem;
-      padding: 0.3rem 0.85rem;
+      padding: 0.32rem 0.9rem;
       border-radius: 99px;
-      background: rgba(0, 240, 255, 0.12);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
-      font-weight: 700;
+      background: rgba(255, 183, 3, 0.18);
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 0 18px rgba(255, 183, 3, 0.28);
     }
 
     .visual-frame {
@@ -407,6 +420,32 @@
       margin-bottom: 1.5rem;
       position: relative;
       overflow: hidden;
+    }
+
+    .coming-soon-ribbon {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #1c1000;
+      background: var(--grad-3d);
+      padding: 0.28rem 0.7rem;
+      border-radius: 6px;
+      box-shadow: 0 0 16px rgba(255, 183, 3, 0.35);
+      z-index: 2;
+    }
+
+    .coming-soon-note {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
     }
 
     .voice-btn {
@@ -432,7 +471,7 @@
       font-size: 2rem;
       font-weight: 800;
       color: var(--cyan);
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.35rem;
     }
 
     .price-tag span {
@@ -813,7 +852,7 @@
           <li><a href="#cad-3d">3D CAD Models</a></li>
           <li><a href="#ai-systems">AI Web &amp; Servers</a></li>
           <li><a href="#founder">Founder</a></li>
-          <li><a href="#order">Robot Order</a></li>
+          <li><a href="#order">Pre-Order</a></li>
         </ul>
       </nav>
 
@@ -831,11 +870,11 @@
       </div>
       <h1>Future Tech Ecosystem: <span>Nirmaan X &amp; AI Systems</span></h1>
       <p>
-        From autonomous <strong>Nirmaan X Humanoid Robots</strong> (starting ₹50,000) to precision <strong>3D CAD Model Making Services</strong> and custom <strong>AI Website &amp; Application Server Creation</strong>—Next Gen builds tomorrow's infrastructure today.
+        From upcoming <strong>Nirmaan X Humanoid Robots</strong> (<strong>Coming Soon</strong> — starting ₹50,000) to live <strong>3D CAD Model Making Services</strong> and custom <strong>AI Website &amp; Application Server Creation</strong>—Next Gen builds tomorrow's infrastructure today.
       </p>
 
       <div class="hero-actions">
-        <a href="#products" class="btn btn-cyber">Explore Humanoids</a>
+        <a href="#products" class="btn btn-cyber">Preview Humanoids</a>
         <a href="#cad-3d" class="btn btn-3d">Request 3D CAD Model</a>
         <a href="#ai-systems" class="btn btn-glass">Build AI Website / Server</a>
       </div>
@@ -843,11 +882,11 @@
       <div class="hero-telemetry">
         <div class="telemetry-item">
           <h3>₹50K</h3>
-          <p>Teacher Robot</p>
+          <p>Teacher Robot <span class="telemetry-soon">COMING SOON</span></p>
         </div>
         <div class="telemetry-item">
           <h3>₹60K</h3>
-          <p>Reception Robot</p>
+          <p>Reception Robot <span class="telemetry-soon">COMING SOON</span></p>
         </div>
         <div class="telemetry-item">
           <h3>3D CAD</h3>
@@ -903,16 +942,17 @@
   <!-- 1. Nirmaan X Humanoid Products -->
   <section id="products" class="container">
     <div class="section-header">
-      <div class="hud-tag">HUMANOID ROBOTICS</div>
+      <div class="hud-tag amber">HUMANOID ROBOTICS • COMING SOON</div>
       <h2>Nirmaan X Series</h2>
-      <p>Deploy intelligent AI humanoids for education and enterprise hospitality.</p>
+      <p>Both Nirmaan X humanoid models are launching soon. Reserve your spot or send a pre-order inquiry on WhatsApp.</p>
     </div>
 
     <div class="products-grid">
       <!-- Teacher -->
       <div class="cyber-card tilt-card">
-        <span class="model-badge">EDUCATION AI</span>
+        <span class="model-badge">COMING SOON</span>
         <div class="visual-frame">
+          <span class="coming-soon-ribbon">COMING SOON</span>
           <div class="scan-line" style="animation-duration: 5s;"></div>
           <svg width="200" height="200" viewBox="0 0 220 220" fill="none">
             <circle cx="110" cy="110" r="82" stroke="#00f0ff" stroke-width="1" stroke-dasharray="6 6" opacity="0.35"/>
@@ -935,7 +975,8 @@
         </div>
 
         <h3>Nirmaan X Humanoid Teacher</h3>
-        <div class="price-tag">₹50,000 <span>/ complete unit</span></div>
+        <div class="price-tag">₹50,000 <span>/ expected unit price</span></div>
+        <div class="coming-soon-note">⏳ Coming Soon — Pre-Order Inquiries Open</div>
         <p class="product-desc">Interactive AI classroom educator for schools, coaching centers, and STEM labs.</p>
 
         <ul class="spec-list">
@@ -946,15 +987,16 @@
         </ul>
 
         <div class="card-actions">
-          <button class="btn btn-glass" onclick="addToCart('Nirmaan X Humanoid Teacher', 50000)">+ Add to Cart</button>
-          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Humanoid Teacher', 50000)">WhatsApp Order</button>
+          <button class="btn btn-coming-soon" disabled>Coming Soon</button>
+          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Humanoid Teacher', 50000)">Pre-Order Inquiry</button>
         </div>
       </div>
 
       <!-- Reception -->
       <div class="cyber-card tilt-card">
-        <span class="model-badge" style="border-color: #c77dff; color: #e0aaff; background: rgba(157,78,221,0.16);">CONCIERGE AI</span>
+        <span class="model-badge">COMING SOON</span>
         <div class="visual-frame" style="background: radial-gradient(circle at center, rgba(157, 78, 221, 0.16) 0%, rgba(3, 5, 12, 0.92) 75%);">
+          <span class="coming-soon-ribbon">COMING SOON</span>
           <div class="scan-line" style="animation-duration: 4.2s; background: linear-gradient(90deg, transparent, #c77dff, transparent);"></div>
           <svg width="200" height="200" viewBox="0 0 220 220" fill="none">
             <circle cx="110" cy="110" r="82" stroke="#c77dff" stroke-width="1" stroke-dasharray="14 6" opacity="0.4"/>
@@ -976,7 +1018,8 @@
         </div>
 
         <h3>Nirmaan X Reception Series</h3>
-        <div class="price-tag">₹60,000 <span>/ complete unit</span></div>
+        <div class="price-tag">₹60,000 <span>/ expected unit price</span></div>
+        <div class="coming-soon-note">⏳ Coming Soon — Pre-Order Inquiries Open</div>
         <p class="product-desc">24/7 autonomous front-desk concierge for hospitals, corporate offices, hotels, and clinics.</p>
 
         <ul class="spec-list">
@@ -987,8 +1030,8 @@
         </ul>
 
         <div class="card-actions">
-          <button class="btn btn-glass" onclick="addToCart('Nirmaan X Reception Series', 60000)">+ Add to Cart</button>
-          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Reception Series', 60000)">WhatsApp Order</button>
+          <button class="btn btn-coming-soon" disabled>Coming Soon</button>
+          <button class="btn btn-whatsapp" onclick="directWhatsAppOrder('Nirmaan X Reception Series', 60000)">Pre-Order Inquiry</button>
         </div>
       </div>
     </div>
@@ -1100,7 +1143,7 @@
           </button>
         </div>
         <p style="font-size: 0.76rem; color: var(--text-muted); margin-top: 0.65rem;">
-          *Note: When WhatsApp opens with your CAD specs, attach your reference sketch or file in the chat (or use "Direct Share File" on mobile to send the file directly to +91 9689497979).
+          *Note: When WhatsApp opens with all your CAD specs filled in verbatim, attach your reference sketch or file in the chat (or use "Direct Share File" on mobile to send the file directly to +91 9689497979).
         </p>
       </form>
     </div>
@@ -1140,7 +1183,7 @@
     <div class="ai-intake-panel">
       <h3 style="font-size: 1.3rem; color: var(--cyan); margin-bottom: 0.4rem;">Start an AI Website or App Server Project</h3>
       <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
-        This sends a dedicated software architecture brief (separate from hardware/3D CAD model orders) directly to Founder <strong>Prasanna Nilesh Patil</strong> on <strong>+91 9689497979</strong>.
+        Every detail you fill below is sent verbatim to Founder <strong>Prasanna Nilesh Patil</strong> on <strong>+91 9689497979</strong>.
       </p>
 
       <form id="aiServerForm" onsubmit="submitAIServerBrief(event)">
@@ -1191,7 +1234,7 @@
               <label class="check-chip"><input type="checkbox" class="ai-mod" value="Database & Admin Panel" /> Database &amp; Admin Panel</label>
               <label class="check-chip"><input type="checkbox" class="ai-mod" value="Payment Gateway & Auth" /> Payment Gateway &amp; Auth</label>
               <label class="check-chip"><input type="checkbox" class="ai-mod" value="WhatsApp Automation" /> WhatsApp Automation</label>
-              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Cloud Hosting & Domain" /> Cloud Hosting &amp; SSL</label>
+              <label class="check-chip"><input type="checkbox" class="ai-mod" value="Cloud Hosting & SSL" /> Cloud Hosting &amp; SSL</label>
             </div>
           </div>
 
@@ -1230,7 +1273,12 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Unit Price</strong></td>
+            <td><strong>Availability Status</strong></td>
+            <td style="color: var(--amber); font-weight: 700;">Coming Soon (Pre-Order)</td>
+            <td style="color: var(--amber); font-weight: 700;">Coming Soon (Pre-Order)</td>
+          </tr>
+          <tr>
+            <td><strong>Expected Unit Price</strong></td>
             <td style="color: var(--cyan); font-weight: 700;">₹50,000</td>
             <td style="color: var(--cyan); font-weight: 700;">₹60,000</td>
           </tr>
@@ -1274,7 +1322,7 @@
           Led by Founder &amp; CEO <strong>Prasanna Nilesh Patil</strong>, <strong>Next Gen</strong> unites humanoid robotics, precision 3D CAD model making services, and custom AI software infrastructure under one futuristic roof.
         </p>
         <p style="color: var(--text-muted);">
-          Connect directly with our order &amp; engineering desk for robotics deployments, custom 3D CAD model making, or dedicated AI server builds.
+          Connect directly with our order &amp; engineering desk for robotics pre-orders, custom 3D CAD model making, or dedicated AI server builds.
         </p>
         <div class="contact-pills">
           <a href="https://wa.me/919689497979" target="_blank" class="contact-pill">
@@ -1288,12 +1336,12 @@
     </div>
   </section>
 
-  <!-- Dedicated Nirmaan X Robot Order Form -->
+  <!-- Dedicated Nirmaan X Robot Pre-Order Form -->
   <section id="order" class="container">
     <div class="section-header">
-      <div class="hud-tag">ROBOTICS DISPATCH</div>
-      <h2>Order Your Nirmaan X Robot</h2>
-      <p>Submit your hardware order directly to our official WhatsApp desk (<strong>+91 9689497979</strong>).</p>
+      <div class="hud-tag amber">COMING SOON • PRE-ORDER DESK</div>
+      <h2>Pre-Order Your Nirmaan X Robot</h2>
+      <p>Both models are <strong>Coming Soon</strong>. Register your interest and full requirements directly on our official WhatsApp desk (<strong>+91 9689497979</strong>).</p>
     </div>
 
     <div class="order-panel">
@@ -1316,25 +1364,25 @@
             <input type="text" id="custCity" placeholder="e.g. Pune, Maharashtra" required />
           </div>
           <div class="form-group">
-            <label for="custModel">Select Model *</label>
+            <label for="custModel">Select Model (Coming Soon) *</label>
             <select id="custModel">
-              <option value="Nirmaan X Humanoid Teacher|50000">Nirmaan X Humanoid Teacher — ₹50,000</option>
-              <option value="Nirmaan X Reception Series|60000">Nirmaan X Reception Series — ₹60,000</option>
-              <option value="Teacher + Reception Bundle|110000">Combo Pack (Both Robots) — ₹1,10,000</option>
+              <option value="Nirmaan X Humanoid Teacher (Coming Soon)|50000">Nirmaan X Humanoid Teacher — ₹50,000 (Coming Soon)</option>
+              <option value="Nirmaan X Reception Series (Coming Soon)|60000">Nirmaan X Reception Series — ₹60,000 (Coming Soon)</option>
+              <option value="Teacher + Reception Bundle (Coming Soon)|110000">Combo Pack (Both Robots) — ₹1,10,000 (Coming Soon)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="custQty">Quantity</label>
+            <label for="custQty">Expected Quantity</label>
             <input type="number" id="custQty" value="1" min="1" max="50" required />
           </div>
           <div class="form-group full">
-            <label for="custNotes">Customization / Notes</label>
-            <textarea id="custNotes" rows="3" placeholder="Branding, language preferences, or demo request..."></textarea>
+            <label for="custNotes">Customization / Pre-Order Notes</label>
+            <textarea id="custNotes" rows="3" placeholder="Branding, language preferences, or launch notification request..."></textarea>
           </div>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
           <button type="submit" class="btn btn-whatsapp" style="flex: 1;">
-            🚀 Confirm Robot Order on WhatsApp
+            📩 Submit Pre-Order Inquiry on WhatsApp
           </button>
           <button type="button" class="btn btn-glass" onclick="sendOrderByEmail()" style="flex: 1;">
             ✉️ Send via Email
@@ -1352,16 +1400,16 @@
     </div>
     <div class="faq-list">
       <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">When will Nirmaan X Teacher and Reception Series robots be available? <span>+</span></div>
+        <div class="faq-a">Both the Nirmaan X Humanoid Teacher (expected ₹50,000) and Reception Series (expected ₹60,000) are currently <strong>Coming Soon</strong>. Submit a pre-order inquiry via WhatsApp to get launch updates and priority booking.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-q">How does the 3D CAD Model Making inquiry &amp; file upload work? <span>+</span></div>
-        <div class="faq-a">Drop your sketch image, PDF blueprint, .STL, .OBJ, or .STEP file (optional) in the 3D CAD Model Making Studio. Clicking "Send 3D CAD Inquiry to WhatsApp" sends all your design requirements directly to +91 9689497979 (on mobile, you can also use "Direct Share File" to attach your file straight into WhatsApp).</div>
+        <div class="faq-a">Drop your sketch image, PDF blueprint, .STL, .OBJ, or .STEP file (optional) in the 3D CAD Model Making Studio. Clicking "Send 3D CAD Inquiry to WhatsApp" sends every detail you filled directly to +91 9689497979 (on mobile, you can also use "Direct Share File" to attach your file straight into WhatsApp).</div>
       </div>
       <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-q">How is the AI Website &amp; Server Creation order handled? <span>+</span></div>
-        <div class="faq-a">AI Website and Application Server creation requests use a dedicated project brief form in the AI Cloud section, sending your exact stack, timeline, and module needs separately to Prasanna Nilesh Patil on +91 9689497979 for architecture review and quotation.</div>
-      </div>
-      <div class="faq-item" onclick="toggleFaq(this)">
-        <div class="faq-q">Do Nirmaan X robots include warranty and setup support? <span>+</span></div>
-        <div class="faq-a">Yes, both the Nirmaan X Humanoid Teacher (₹50,000) and Reception Series (₹60,000) include a 1-year hardware warranty, remote onboarding assistance, and OTA AI updates.</div>
+        <div class="faq-a">AI Website and Application Server creation requests use a dedicated project brief form in the AI Cloud section, sending your exact stack, modules, timeline, budget tier, and full requirements verbatim to Prasanna Nilesh Patil on +91 9689497979.</div>
       </div>
     </div>
   </section>
@@ -1386,7 +1434,7 @@
         <button class="close-cart" onclick="toggleCart()">✕</button>
       </div>
       <div class="cart-items" id="cartItems">
-        <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your cart is empty.</p>
+        <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Nirmaan X robots are Coming Soon. Use Pre-Order Inquiry to reserve on WhatsApp.</p>
       </div>
       <div class="cart-footer">
         <div class="cart-total">
@@ -1400,7 +1448,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast">Added to cart!</div>
+  <div class="toast" id="toast">Notification</div>
 
   <script>
     const WHATSAPP_NUMBER = "919689497979";
@@ -1411,7 +1459,12 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     function formatINR(amt) {
-      return "₹" + amt.toLocaleString("en-IN");
+      return "₹" + Number(amt || 0).toLocaleString("en-IN");
+    }
+
+    function openWhatsApp(rawMessage) {
+      const encoded = encodeURIComponent(rawMessage);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`, "_blank");
     }
 
     function showToast(msg, duration = 2600) {
@@ -1424,8 +1477,8 @@
     /* Voice Preview */
     function speakGreeting(model) {
       const text = model === "teacher"
-        ? "Hello students! I am Nirmaan X Humanoid Teacher from Next Gen. Let's explore science, coding, and mathematics together."
-        : "Welcome! I am Nirmaan X Reception Series from Next Gen. Please step forward to check in or let me guide you.";
+        ? "Hello students! I am Nirmaan X Humanoid Teacher from Next Gen, coming soon. Let's explore science, coding, and mathematics together."
+        : "Welcome! I am Nirmaan X Reception Series from Next Gen, coming soon. Please step forward to check in or let me guide you.";
       showToast(model === "teacher" ? "🔊 Playing Teacher AI Voice..." : "🔊 Playing Concierge AI Voice...");
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -1466,7 +1519,7 @@
       totalEl.textContent = formatINR(totalPrice);
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Your cart is empty.</p>`;
+        itemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">Nirmaan X robots are Coming Soon. Use Pre-Order Inquiry to reserve on WhatsApp.</p>`;
         return;
       }
 
@@ -1486,26 +1539,28 @@
     }
 
     function directWhatsAppOrder(name, price) {
-      const msg =
-        `*NIRMAAN X ROBOT ORDER - NEXT GEN*%0A%0A` +
-        `• *Model:* ${name}%0A` +
-        `• *Price:* ${formatINR(price)}%0A` +
-        `• *Quantity:* 1%0A%0A` +
-        `Please share payment & delivery details.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      const raw =
+        `*NIRMAAN X PRE-ORDER INQUIRY - NEXT GEN*\n\n` +
+        `• *Model:* ${name} (Coming Soon)\n` +
+        `• *Expected Price:* ${formatINR(price)}\n` +
+        `• *Quantity:* 1\n\n` +
+        `Please notify me on launch and share pre-order details.`;
+      openWhatsApp(raw);
     }
 
     function checkoutCartWhatsApp() {
-      if (cart.length === 0) { showToast("Your cart is empty!"); return; }
-      const lines = cart.map(i => `• ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("%0A");
+      if (cart.length === 0) { showToast("Robots are Coming Soon — use Pre-Order Inquiry!"); return; }
+      const lines = cart.map(i => `• ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join("\n");
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const msg =
-        `*NIRMAAN X ROBOT CART ORDER - NEXT GEN*%0A%0A` +
-        `${lines}%0A%0A*Total:* ${formatINR(total)}%0A%0APlease confirm dispatch details.`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      const raw =
+        `*NIRMAAN X ROBOT CART ORDER - NEXT GEN*\n\n` +
+        `${lines}\n\n` +
+        `*Total:* ${formatINR(total)}\n\n` +
+        `Please confirm availability and dispatch details.`;
+      openWhatsApp(raw);
     }
 
-    /* Dedicated Robot Order Form */
+    /* Dedicated Robot Pre-Order Form */
     function getOrderFormDetails() {
       const name = document.getElementById("custName").value.trim();
       const org = document.getElementById("custOrg").value.trim();
@@ -1520,26 +1575,27 @@
     function submitCustomOrder(e) {
       e.preventDefault();
       const d = getOrderFormDetails();
-      const msg =
-        `*NEW ROBOT ORDER - NEXT GEN*%0A%0A` +
-        `• *Name:* ${d.name}%0A` +
-        `• *Organization:* ${d.org}%0A` +
-        `• *Phone:* ${d.phone}%0A` +
-        `• *City:* ${d.city}%0A` +
-        `• *Model:* ${d.model}%0A` +
-        `• *Quantity:* ${d.qty}%0A` +
-        `• *Total:* ${formatINR(d.total)}%0A` +
-        `• *Notes:* ${d.notes}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      const raw =
+        `*NEW ROBOT PRE-ORDER INQUIRY - NEXT GEN*\n` +
+        `_(Status: Coming Soon)_\n\n` +
+        `• *Name:* ${d.name}\n` +
+        `• *Organization:* ${d.org}\n` +
+        `• *Phone:* ${d.phone}\n` +
+        `• *City:* ${d.city}\n` +
+        `• *Model:* ${d.model}\n` +
+        `• *Expected Quantity:* ${d.qty}\n` +
+        `• *Estimated Total:* ${formatINR(d.total)}\n` +
+        `• *Customization / Notes:*\n${d.notes}`;
+      openWhatsApp(raw);
     }
 
     function sendOrderByEmail() {
       const form = document.getElementById("orderForm");
       if (!form.reportValidity()) return;
       const d = getOrderFormDetails();
-      const subject = encodeURIComponent(`Next Gen Robot Order: ${d.model} (${d.org})`);
+      const subject = encodeURIComponent(`Next Gen Robot Pre-Order: ${d.model} (${d.org})`);
       const body = encodeURIComponent(
-        `Hello Next Gen,\n\nName: ${d.name}\nOrganization: ${d.org}\nPhone: ${d.phone}\nCity: ${d.city}\nModel: ${d.model}\nQuantity: ${d.qty}\nTotal: ${formatINR(d.total)}\nNotes: ${d.notes}`
+        `Hello Next Gen,\n\nStatus: Coming Soon Pre-Order Inquiry\nName: ${d.name}\nOrganization: ${d.org}\nPhone: ${d.phone}\nCity: ${d.city}\nModel: ${d.model}\nExpected Quantity: ${d.qty}\nEstimated Total: ${formatINR(d.total)}\n\nCustomization / Notes:\n${d.notes}`
       );
       window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
     }
@@ -1575,7 +1631,7 @@
       document.getElementById("filePreviewBox").classList.remove("active");
     }
 
-    function get3DCADText(encoded = true) {
+    function get3DCADText() {
       const name = document.getElementById("cadName").value.trim();
       const phone = document.getElementById("cadPhone").value.trim();
       const fmt = document.getElementById("cadFormat").value;
@@ -1588,7 +1644,7 @@
         ? `${uploaded3DFile.name} (${(uploaded3DFile.size / 1024).toFixed(1)} KB)`
         : "No file pre-loaded (will share sketch/details in chat)";
 
-      const raw =
+      return (
         `*NEW 3D CAD MODEL MAKING INQUIRY - NEXT GEN CAD STUDIO*\n\n` +
         `• *Customer:* ${name}\n` +
         `• *Phone:* ${phone}\n` +
@@ -1598,9 +1654,9 @@
         `• *Complexity:* ${comp}\n` +
         `• *Application & Parts:* ${usage}\n` +
         `• *Location:* ${city}\n` +
-        `• *Specifications:* ${notes}` +
-        (uploaded3DFile ? `\n\n_(Attaching my reference/CAD file in this WhatsApp chat)_` : ``);
-      return encoded ? encodeURIComponent(raw) : raw;
+        `• *Specifications:*\n${notes}` +
+        (uploaded3DFile ? `\n\n_(Attaching my reference/CAD file in this WhatsApp chat)_` : ``)
+      );
     }
 
     function submit3DCADOrder(e) {
@@ -1608,9 +1664,9 @@
       if (uploaded3DFile) {
         showToast(`Opening WhatsApp — please attach "${uploaded3DFile.name}" in chat!`, 4200);
       } else {
-        showToast("Opening WhatsApp to send your 3D CAD inquiry!", 3000);
+        showToast("Opening WhatsApp with your full 3D CAD inquiry!", 3000);
       }
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${get3DCADText(true)}`, "_blank");
+      openWhatsApp(get3DCADText());
     }
 
     async function nativeShare3DFile() {
@@ -1626,7 +1682,7 @@
           await navigator.share({
             files: [uploaded3DFile],
             title: "Next Gen 3D CAD Model Making Inquiry",
-            text: get3DCADText(false) + "\nSend to: +91 9689497979"
+            text: get3DCADText() + "\nSend to: +91 9689497979"
           });
           return;
         }
@@ -1645,25 +1701,26 @@
       const timeline = document.getElementById("aiTimeline").value;
       const budget = document.getElementById("aiBudget").value;
       const brief = document.getElementById("aiBrief").value.trim();
-      const mods = Array.from(document.querySelectorAll(".ai-mod:checked")).map(c => c.value).join(", ") || "Custom";
+      const mods = Array.from(document.querySelectorAll(".ai-mod:checked")).map(c => c.value).join(", ") || "None selected";
       return { name, org, phone, cat, timeline, budget, mods, brief };
     }
 
     function submitAIServerBrief(e) {
       e.preventDefault();
       const d = getAIServerData();
-      const msg =
-        `*NEW AI WEBSITE / APP SERVER PROJECT - NEXT GEN*%0A` +
-        `_(Separate Software & Cloud Division Request)_%0A%0A` +
-        `• *Client:* ${d.name}%0A` +
-        `• *Company / Startup:* ${d.org}%0A` +
-        `• *Phone:* ${d.phone}%0A` +
-        `• *System Type:* ${d.cat}%0A` +
-        `• *Modules:* ${d.mods}%0A` +
-        `• *Timeline:* ${d.timeline}%0A` +
-        `• *Budget Tier:* ${d.budget}%0A` +
-        `• *Requirements:* ${d.brief}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      const raw =
+        `*NEW AI WEBSITE / APP SERVER PROJECT - NEXT GEN*\n` +
+        `_(Separate Software & Cloud Division Request)_\n\n` +
+        `• *Client:* ${d.name}\n` +
+        `• *Company / Startup:* ${d.org}\n` +
+        `• *Phone:* ${d.phone}\n` +
+        `• *System Type:* ${d.cat}\n` +
+        `• *Modules Required:* ${d.mods}\n` +
+        `• *Timeline:* ${d.timeline}\n` +
+        `• *Budget Tier:* ${d.budget}\n` +
+        `• *Requirements:*\n${d.brief}`;
+      showToast("Opening WhatsApp with your complete project brief!", 3000);
+      openWhatsApp(raw);
     }
 
     function emailAIServerBrief() {
@@ -1672,7 +1729,7 @@
       const d = getAIServerData();
       const subject = encodeURIComponent(`Next Gen AI/Server Project: ${d.cat} (${d.org})`);
       const body = encodeURIComponent(
-        `Hello Next Gen AI & Server Team,\n\nClient: ${d.name}\nCompany: ${d.org}\nPhone: ${d.phone}\nSystem Type: ${d.cat}\nModules: ${d.mods}\nTimeline: ${d.timeline}\nBudget Tier: ${d.budget}\n\nProject Brief:\n${d.brief}`
+        `Hello Next Gen AI & Server Team,\n\nClient: ${d.name}\nCompany: ${d.org}\nPhone: ${d.phone}\nSystem Type: ${d.cat}\nModules Required: ${d.mods}\nTimeline: ${d.timeline}\nBudget Tier: ${d.budget}\n\nProject Brief:\n${d.brief}`
       );
       window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
     }
