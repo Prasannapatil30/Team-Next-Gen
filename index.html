@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEXT GEN | Nirmaan X Robotics, 3D CAD Model Making & AI Systems</title>
+  <title>NEXT GEN | Nirmaan X Robotics, 3D CAD, AI Systems & Video Editing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,11 +16,13 @@
       --purple-glow: #9d4edd;
       --emerald: #00ffa3;
       --amber: #ffb703;
+      --rose: #ff3e8a;
       --text-main: #eef4ff;
       --text-muted: #8b9bb8;
       --border-glass: rgba(0, 240, 255, 0.18);
       --grad-cyber: linear-gradient(135deg, #00f0ff 0%, #5e60ce 50%, #9d4edd 100%);
       --grad-3d: linear-gradient(135deg, #ff7b00 0%, #ffb703 100%);
+      --grad-video: linear-gradient(135deg, #ff3e8a 0%, #9d4edd 100%);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -107,14 +109,14 @@
     nav ul {
       display: flex;
       list-style: none;
-      gap: 1.7rem;
+      gap: 1.45rem;
     }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       transition: color 0.3s, text-shadow 0.3s;
     }
 
@@ -191,6 +193,12 @@
       box-shadow: 0 0 24px rgba(255, 183, 3, 0.28);
     }
 
+    .btn-video {
+      background: var(--grad-video);
+      color: #fff;
+      box-shadow: 0 0 24px rgba(255, 62, 138, 0.28);
+    }
+
     .btn-whatsapp {
       background: linear-gradient(135deg, #00ffa3 0%, #00c853 100%);
       color: #022c22;
@@ -249,6 +257,12 @@
       color: #e0aaff;
     }
 
+    .hud-tag.rose {
+      background: rgba(255, 62, 138, 0.12);
+      border-color: rgba(255, 62, 138, 0.4);
+      color: #ff85b3;
+    }
+
     .pulse-dot {
       width: 7px;
       height: 7px;
@@ -301,7 +315,7 @@
       padding-top: 1.4rem;
     }
 
-    .telemetry-item h3 { font-size: 1.35rem; color: var(--cyan); }
+    .telemetry-item h3 { font-size: 1.3rem; color: var(--cyan); }
     .telemetry-item p { font-size: 0.8rem; margin: 0; }
     .telemetry-soon { color: var(--amber); font-weight: 700; font-size: 0.72rem; display: block; margin-top: 2px; }
 
@@ -592,6 +606,42 @@
       backdrop-filter: blur(16px);
     }
 
+    /* Video Editing Section */
+    .video-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .video-card {
+      background: linear-gradient(155deg, rgba(11, 17, 34, 0.92), rgba(65, 14, 46, 0.45));
+      border: 1px solid rgba(255, 62, 138, 0.35);
+      border-radius: 22px;
+      padding: 1.85rem;
+      backdrop-filter: blur(14px);
+    }
+
+    .video-card h3 {
+      font-size: 1.22rem;
+      color: #ff85b3;
+      margin-bottom: 0.6rem;
+    }
+
+    .video-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 1rem;
+    }
+
+    .video-intake-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 62, 138, 0.4);
+      border-radius: 24px;
+      padding: 2.5rem;
+      backdrop-filter: blur(16px);
+    }
+
     .checkbox-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -851,6 +901,7 @@
           <li><a href="#products">Nirmaan X</a></li>
           <li><a href="#cad-3d">3D CAD Models</a></li>
           <li><a href="#ai-systems">AI Web &amp; Servers</a></li>
+          <li><a href="#video-editing">Video Editing</a></li>
           <li><a href="#founder">Founder</a></li>
           <li><a href="#order">Pre-Order</a></li>
         </ul>
@@ -866,27 +917,24 @@
   <section class="hero">
     <div>
       <div class="hud-tag">
-        <span class="pulse-dot"></span> NEXT GEN // ROBOTICS • 3D CAD LAB • AI CLOUD
+        <span class="pulse-dot"></span> NEXT GEN // ROBOTICS • 3D CAD • AI CLOUD • VIDEO STUDIO
       </div>
-      <h1>Future Tech Ecosystem: <span>Nirmaan X &amp; AI Systems</span></h1>
+      <h1>Future Tech Ecosystem: <span>Nirmaan X, AI &amp; Media</span></h1>
       <p>
-        From upcoming <strong>Nirmaan X Humanoid Robots</strong> (<strong>Coming Soon</strong> — starting ₹50,000) to live <strong>3D CAD Model Making Services</strong> and custom <strong>AI Website &amp; Application Server Creation</strong>—Next Gen builds tomorrow's infrastructure today.
+        From upcoming <strong>Nirmaan X Humanoid Robots</strong> (<strong>Coming Soon</strong> — starting ₹50,000) to live <strong>3D CAD Model Making</strong>, custom <strong>AI Website &amp; Application Server Creation</strong>, and high-impact <strong>Video Editing Services</strong>—Next Gen builds tomorrow's hardware, software, and media today.
       </p>
 
       <div class="hero-actions">
         <a href="#products" class="btn btn-cyber">Preview Humanoids</a>
-        <a href="#cad-3d" class="btn btn-3d">Request 3D CAD Model</a>
-        <a href="#ai-systems" class="btn btn-glass">Build AI Website / Server</a>
+        <a href="#cad-3d" class="btn btn-3d">3D CAD Model</a>
+        <a href="#ai-systems" class="btn btn-glass">AI Website / Server</a>
+        <a href="#video-editing" class="btn btn-video">Video Editing</a>
       </div>
 
       <div class="hero-telemetry">
         <div class="telemetry-item">
-          <h3>₹50K</h3>
-          <p>Teacher Robot <span class="telemetry-soon">COMING SOON</span></p>
-        </div>
-        <div class="telemetry-item">
-          <h3>₹60K</h3>
-          <p>Reception Robot <span class="telemetry-soon">COMING SOON</span></p>
+          <h3>₹50K / 60K</h3>
+          <p>Nirmaan X Robots <span class="telemetry-soon">COMING SOON</span></p>
         </div>
         <div class="telemetry-item">
           <h3>3D CAD</h3>
@@ -895,6 +943,10 @@
         <div class="telemetry-item">
           <h3>AI Cloud</h3>
           <p>Web &amp; App Servers</p>
+        </div>
+        <div class="telemetry-item">
+          <h3>4K VFX</h3>
+          <p>Video Editing</p>
         </div>
       </div>
     </div>
@@ -933,8 +985,9 @@
       </svg>
       <div class="hud-chip-row">
         <span class="hud-chip">NIRMAAN X</span>
-        <span class="hud-chip">3D CAD MODEL LAB</span>
+        <span class="hud-chip">3D CAD LAB</span>
         <span class="hud-chip">AI SERVERS</span>
+        <span class="hud-chip">VIDEO EDITING</span>
       </div>
     </div>
   </section>
@@ -1037,7 +1090,7 @@
     </div>
   </section>
 
-  <!-- 2. 3D CAD Model Making Services (Upload Reference / File -> Sent to 9689497979) -->
+  <!-- 2. 3D CAD Model Making Services -->
   <section id="cad-3d" class="container">
     <div class="section-header">
       <div class="hud-tag amber">NEXT GEN 3D CAD STUDIO</div>
@@ -1046,14 +1099,12 @@
     </div>
 
     <div class="studio-grid">
-      <!-- Left Info & Dropzone -->
       <div>
         <h3 style="font-size: 1.35rem; color: var(--amber); margin-bottom: 0.65rem;">Precision 3D CAD Engineering</h3>
         <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1.25rem;">
           Upload your <strong>sketch image, PDF blueprint, .STL, .OBJ, .STEP, .IGES, .DXF</strong>, or ZIP reference folder. Choose your target CAD format, detail tolerance, and complexity to get an instant quote and project confirmation on WhatsApp.
         </p>
 
-        <!-- File Dropzone -->
         <div class="dropzone" id="dropzone" onclick="document.getElementById('file3dInput').click()">
           <input type="file" id="file3dInput" accept=".stl,.obj,.3mf,.step,.stp,.iges,.igs,.dxf,.dwg,.zip,.rar,.pdf,.png,.jpg,.jpeg" hidden onchange="handle3DFile(this.files[0])" />
           <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="1.8" style="margin-bottom: 0.6rem;">
@@ -1082,7 +1133,6 @@
         </div>
       </div>
 
-      <!-- Right CAD Config Form -->
       <form id="cad3DForm" onsubmit="submit3DCADOrder(event)">
         <div class="form-grid">
           <div class="form-group">
@@ -1149,7 +1199,7 @@
     </div>
   </section>
 
-  <!-- 3. AI Website & Application Server Creation (Separate Workflow) -->
+  <!-- 3. AI Website & Application Server Creation -->
   <section id="ai-systems" class="container">
     <div class="section-header">
       <div class="hud-tag purple">NEXT GEN CLOUD &amp; AI STUDIO</div>
@@ -1179,7 +1229,6 @@
       </div>
     </div>
 
-    <!-- Separate Project Request Form for AI Websites & App Servers -->
     <div class="ai-intake-panel">
       <h3 style="font-size: 1.3rem; color: var(--cyan); margin-bottom: 0.4rem;">Start an AI Website or App Server Project</h3>
       <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
@@ -1256,6 +1305,133 @@
     </div>
   </section>
 
+  <!-- 4. Video Editing Services & Inquiry -->
+  <section id="video-editing" class="container">
+    <div class="section-header">
+      <div class="hud-tag rose">NEXT GEN MEDIA &amp; POST-PRODUCTION</div>
+      <h2>Professional Video Editing Services</h2>
+      <p>Cinematic reels, YouTube edits, product commercials, motion graphics, and color grading—submit your editing inquiry directly to <strong>+91 9689497979</strong>.</p>
+    </div>
+
+    <div class="video-cards">
+      <div class="video-card">
+        <h3>🎬 Reels, Shorts &amp; Viral Edits</h3>
+        <p>Fast-paced, high-retention vertical edits engineered for Instagram Reels, YouTube Shorts, and TikTok/Ad hooks.</p>
+        <ul class="spec-list" style="margin-bottom: 0;">
+          <li>Dynamic Kinetic Captions &amp; B-Roll Cuts</li>
+          <li>Trending SFX, Beat Sync &amp; Speed Ramps</li>
+          <li>Hook Optimization &amp; Clean Export (9:16)</li>
+        </ul>
+      </div>
+
+      <div class="video-card">
+        <h3>📺 YouTube, Podcasts &amp; Promos</h3>
+        <p>Polished long-form storytelling, tech reviews, corporate brand films, and product launch trailers.</p>
+        <ul class="spec-list" style="margin-bottom: 0;">
+          <li>Multi-Cam Sync, Audio Mastering &amp; Noise Removal</li>
+          <li>Custom Intro/Outro, Lower Thirds &amp; Callouts</li>
+          <li>4K Ultra-HD Delivery (16:9 Landscape)</li>
+        </ul>
+      </div>
+
+      <div class="video-card">
+        <h3>✨ Motion Graphics &amp; Color Grading</h3>
+        <p>After Effects VFX, 3D product reveals, UI/app walkthrough animations, and cinema-grade LUT color correction.</p>
+        <ul class="spec-list" style="margin-bottom: 0;">
+          <li>2D/3D Motion Graphics &amp; Logo Reveals</li>
+          <li>Cinematic Color Grading &amp; Green Screen Keying</li>
+          <li>AI Upscaling, Voice Sync &amp; Thumbnail Design</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="video-intake-panel">
+      <h3 style="font-size: 1.3rem; color: #ff85b3; margin-bottom: 0.4rem;">Submit a Video Editing Inquiry</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
+        Fill out your editing details below and send your complete brief directly to Founder <strong>Prasanna Nilesh Patil</strong> on <strong>+91 9689497979</strong>.
+      </p>
+
+      <form id="videoEditForm" onsubmit="submitVideoEditBrief(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="vidClientName">Your Name *</label>
+            <input type="text" id="vidClientName" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label for="vidChannel">Channel / Brand / Business Name *</label>
+            <input type="text" id="vidChannel" placeholder="Creator or company name" required />
+          </div>
+          <div class="form-group">
+            <label for="vidPhone">WhatsApp / Contact Number *</label>
+            <input type="tel" id="vidPhone" placeholder="10-digit mobile number" required />
+          </div>
+          <div class="form-group">
+            <label for="vidType">Video Category *</label>
+            <select id="vidType">
+              <option value="Instagram Reels / YouTube Shorts">Instagram Reels / YouTube Shorts</option>
+              <option value="YouTube Long-Form / Vlog / Tech Video">YouTube Long-Form / Vlog / Tech Video</option>
+              <option value="Product Commercial / Ad Promo">Product Commercial / Ad Promo</option>
+              <option value="Podcast / Interview Multi-Cam Edit">Podcast / Interview Multi-Cam Edit</option>
+              <option value="3D / Motion Graphics / Logo Animation">3D / Motion Graphics / Logo Animation</option>
+              <option value="Event Highlight / Documentary">Event Highlight / Documentary</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vidFormat">Aspect Ratio &amp; Resolution</label>
+            <select id="vidFormat">
+              <option value="9:16 Vertical (1080p / 4K Reels & Shorts)">9:16 Vertical (1080p / 4K Reels &amp; Shorts)</option>
+              <option value="16:9 Landscape (4K YouTube / Web)">16:9 Landscape (4K YouTube / Web)</option>
+              <option value="1:1 or 4:5 (Social Feed Ads)">1:1 or 4:5 (Social Feed Ads)</option>
+              <option value="Multi-Format Pack (16:9 + 9:16)">Multi-Format Pack (16:9 + 9:16)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vidDuration">Video Quantity &amp; Target Length</label>
+            <input type="text" id="vidDuration" placeholder="e.g. 5 Reels (45 sec each) or 10 min video" value="1 Video (60 sec)" />
+          </div>
+          <div class="form-group">
+            <label for="vidTimeline">Delivery Timeline</label>
+            <select id="vidTimeline">
+              <option value="Express (24 - 48 Hours)">Express (24 - 48 Hours)</option>
+              <option value="Standard (3 - 5 Days)">Standard (3 - 5 Days)</option>
+              <option value="Monthly Retainer / Bulk Pack">Monthly Retainer / Bulk Pack</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="vidLink">Raw Footage / Reference Link (Optional)</label>
+            <input type="url" id="vidLink" placeholder="Google Drive / WeTransfer / Reference URL" />
+          </div>
+
+          <div class="form-group full">
+            <label>Editing Features Required</label>
+            <div class="checkbox-grid">
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="Dynamic Captions / Subtitles" checked /> Dynamic Captions / Subtitles</label>
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="Motion Graphics & Transitions" checked /> Motion Graphics &amp; Transitions</label>
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="Sound Design & SFX" /> Sound Design &amp; SFX</label>
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="Cinematic Color Grading" /> Cinematic Color Grading</label>
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="B-Roll & Stock Footage" /> B-Roll &amp; Stock Footage</label>
+              <label class="check-chip"><input type="checkbox" class="vid-mod" value="AI Voiceover / Thumbnail" /> AI Voiceover / Thumbnail</label>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="vidBrief">Editing Style, Music Vibe &amp; Instructions *</label>
+            <textarea id="vidBrief" rows="3" placeholder="Describe pacing, reference creators, language, branding colors, or specific timestamps..." required></textarea>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <button type="submit" class="btn btn-video" style="flex: 1;">
+            🎬 Send Video Editing Inquiry on WhatsApp
+          </button>
+          <button type="button" class="btn btn-glass" onclick="emailVideoEditBrief()" style="flex: 1;">
+            ✉️ Send Brief via Email
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
   <!-- Specs Comparison -->
   <section id="compare" class="container" style="padding-top: 2rem;">
     <div class="section-header">
@@ -1317,12 +1493,12 @@
       </div>
       <div>
         <div class="hud-tag">LEADERSHIP</div>
-        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Robotics, 3D CAD Engineering &amp; AI Cloud</h2>
+        <h2 style="font-size: 2rem; margin-bottom: 1rem;">Robotics, 3D CAD, AI Cloud &amp; Video Studio</h2>
         <p style="color: var(--text-muted); margin-bottom: 1rem;">
-          Led by Founder &amp; CEO <strong>Prasanna Nilesh Patil</strong>, <strong>Next Gen</strong> unites humanoid robotics, precision 3D CAD model making services, and custom AI software infrastructure under one futuristic roof.
+          Led by Founder &amp; CEO <strong>Prasanna Nilesh Patil</strong>, <strong>Next Gen</strong> unites humanoid robotics, precision 3D CAD model making services, custom AI software infrastructure, and high-impact video editing under one futuristic roof.
         </p>
         <p style="color: var(--text-muted);">
-          Connect directly with our order &amp; engineering desk for robotics pre-orders, custom 3D CAD model making, or dedicated AI server builds.
+          Connect directly with our order &amp; engineering desk for robotics pre-orders, custom 3D CAD model making, AI server builds, or video editing inquiries.
         </p>
         <div class="contact-pills">
           <a href="https://wa.me/919689497979" target="_blank" class="contact-pill">
@@ -1410,6 +1586,10 @@
       <div class="faq-item" onclick="toggleFaq(this)">
         <div class="faq-q">How is the AI Website &amp; Server Creation order handled? <span>+</span></div>
         <div class="faq-a">AI Website and Application Server creation requests use a dedicated project brief form in the AI Cloud section, sending your exact stack, modules, timeline, budget tier, and full requirements verbatim to Prasanna Nilesh Patil on +91 9689497979.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">How do Video Editing inquiries and raw footage sharing work? <span>+</span></div>
+        <div class="faq-a">Fill out the Video Editing Inquiry form with your video type, aspect ratio, duration, selected features, and optional Google Drive/WeTransfer footage link. Clicking "Send Video Editing Inquiry on WhatsApp" sends your full project brief directly to +91 9689497979.</div>
       </div>
     </div>
   </section>
@@ -1730,6 +1910,51 @@
       const subject = encodeURIComponent(`Next Gen AI/Server Project: ${d.cat} (${d.org})`);
       const body = encodeURIComponent(
         `Hello Next Gen AI & Server Team,\n\nClient: ${d.name}\nCompany: ${d.org}\nPhone: ${d.phone}\nSystem Type: ${d.cat}\nModules Required: ${d.mods}\nTimeline: ${d.timeline}\nBudget Tier: ${d.budget}\n\nProject Brief:\n${d.brief}`
+      );
+      window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    }
+
+    /* Video Editing Inquiry Workflow (Sends to 919689497979 & Email) */
+    function getVideoEditData() {
+      const name = document.getElementById("vidClientName").value.trim();
+      const channel = document.getElementById("vidChannel").value.trim();
+      const phone = document.getElementById("vidPhone").value.trim();
+      const type = document.getElementById("vidType").value;
+      const format = document.getElementById("vidFormat").value;
+      const duration = document.getElementById("vidDuration").value.trim() || "Standard";
+      const timeline = document.getElementById("vidTimeline").value;
+      const link = document.getElementById("vidLink").value.trim() || "Will share footage in chat";
+      const brief = document.getElementById("vidBrief").value.trim();
+      const mods = Array.from(document.querySelectorAll(".vid-mod:checked")).map(c => c.value).join(", ") || "Standard Cut & Edit";
+      return { name, channel, phone, type, format, duration, timeline, link, mods, brief };
+    }
+
+    function submitVideoEditBrief(e) {
+      e.preventDefault();
+      const d = getVideoEditData();
+      const raw =
+        `*NEW VIDEO EDITING INQUIRY - NEXT GEN MEDIA STUDIO*\n\n` +
+        `• *Client:* ${d.name}\n` +
+        `• *Brand / Channel:* ${d.channel}\n` +
+        `• *Phone:* ${d.phone}\n` +
+        `• *Video Category:* ${d.type}\n` +
+        `• *Format & Resolution:* ${d.format}\n` +
+        `• *Quantity & Length:* ${d.duration}\n` +
+        `• *Editing Features:* ${d.mods}\n` +
+        `• *Timeline:* ${d.timeline}\n` +
+        `• *Footage / Reference Link:* ${d.link}\n` +
+        `• *Editing Brief:*\n${d.brief}`;
+      showToast("Opening WhatsApp with your video editing inquiry!", 3000);
+      openWhatsApp(raw);
+    }
+
+    function emailVideoEditBrief() {
+      const form = document.getElementById("videoEditForm");
+      if (!form.reportValidity()) return;
+      const d = getVideoEditData();
+      const subject = encodeURIComponent(`Next Gen Video Editing Inquiry: ${d.type} (${d.channel})`);
+      const body = encodeURIComponent(
+        `Hello Next Gen Media Studio,\n\nClient: ${d.name}\nBrand / Channel: ${d.channel}\nPhone: ${d.phone}\nVideo Category: ${d.type}\nFormat & Resolution: ${d.format}\nQuantity & Length: ${d.duration}\nEditing Features: ${d.mods}\nTimeline: ${d.timeline}\nFootage / Reference Link: ${d.link}\n\nEditing Brief:\n${d.brief}`
       );
       window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
     }
